@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Northstar Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+      <main class="app-screen">
+        <section class="screen active" id="screen-home">
+          <header class="topbar">
+            <div>
+                <p class="eyebrow">Northstar Bank</p>
+                <h1 id="profileName">Client Name</h1>
+            </div>
+            <button class="avatar-button" id="openEditor" aria-label="Open demo info">
+              <span id="profileAvatar">CN</span>
+            </button>
+          </header>
+
+          <section class="balance-card">
+            <div class="balance-row">
+              <div>
+                <p class="eyebrow light">Available balance</p>
+                <h2 id="balanceValue">$0.00</h2>
+              </div>
+              <span class="badge">Platinum</span>
+            </div>
+
+            <div class="account-pills">
+              <div class="account-pill">
+                <span>Checking</span>
+                <strong id="checkingValue">$0.00</strong>
+              </div>
+              <div class="account-pill">
+                <span>Savings</span>
+                <strong id="savingsValue">$0.00</strong>
+              </div>
+            </div>
+
+            <div class="demo-copy">
+                                     9112 38** **** 6599 
+									 06/29
+            </div>
+          </section>
+
+          <section class="quick-actions">
+            <button class="quick-action primary" data-action="send">Send</button>
+            <button class="quick-action" data-action="request">Request</button>
+            <button class="quick-action" data-action="deposit">Deposit</button>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Activity</p>
+                <h3>Latest transfers</h3>
+              </div>
+              <span class="muted-mini">Updates in live  </span>
+            </div>
+            <div class="activity-list" id="activityList"></div>
+          </section>
+        </section>
+
+        <section class="screen" id="screen-send">
+          <header class="topbar compact">
+            <button class="icon-button" id="backHome" aria-label="Back">←</button>
+            <div class="topbar-center">
+              <p class="eyebrow">Transfer composer</p>
+              <h2>Send money</h2>
+            </div>
+            <div class="topbar-spacer"></div>
+          </header>
+
+          <section class="send-card">
+            <label class="field">
+              <span>Card number</span>
+              <input id="recipientInput" type="text" inputmode="numeric" placeholder="0000 0000 0000 0000">
+            </label>
+
+            <label class="field">
+              <span>Amount</span>
+              <input id="amountInput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="">
+            </label>
+
+            <label class="field">
+              <span>Note</span>
+              <input id="noteInput" type="text" placeholder="What is this for?">
+            </label>
+
+            <label class="field">
+              <span>From account</span>
+              <select id="accountSelect"></select>
+            </label>
+
+            <div class="review-box">
+              <div class="review-row">
+                <span>Available now</span>
+                <strong id="availableNow">$0.00</strong>
+              </div>
+              <div class="review-row">
+                <span>After transfer</span>
+                <strong id="afterTransfer">$0.00</strong>
+              </div>
+            </div>
+
+            <button class="submit-button" id="sendNow">Send international transfer</button>
+          </section>
+        </section>
+
+        <section class="screen" id="screen-history">
+          <header class="topbar compact">
+            <div>
+              <p class="eyebrow">Timeline</p>
+              <h2>Last 3 days</h2>
+            </div>
+          </header>
+          <section class="panel history-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Recent activity</p>
+                <h3>Transfers from the last 3 days</h3>
+              </div>
+            </div>
+            <div class="activity-list" id="historyList"></div>
+          </section>
+        </section>
+
+        <nav class="bottom-nav">
+          <button class="nav-tab active" data-screen="home">Home</button>
+          <button class="nav-tab" data-screen="send">Send</button>
+          <button class="nav-tab" data-screen="history">History</button>
+        </nav>
+      </main>
+  </div>
+
+  <div class="sheet" id="editorSheet" aria-hidden="true">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <p class="eyebrow">Editing notes</p>
+      <h3>Where to change content</h3>
+      <ul class="sheet-list">
+        <li>Open <code>data.js</code> to edit name, balances, accounts, recipients and starting history.</li>
+        <li>The live transfer form updates the activity feed inside this demo only.</li>
+        <li>The UI is a standalone concept and not linked to any real service.</li>
+      </ul>
+      <button class="submit-button secondary" id="closeEditor">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
